@@ -1,0 +1,8 @@
+.venv/
+data/
+__pycache__/
+.pytest_cache/
+build/
+dist/
+website/*.exe
+@AutomationLog.txt

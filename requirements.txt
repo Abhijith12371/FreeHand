@@ -1,0 +1,16 @@
+anthropic>=2.25,<3
+faster-whisper>=1.2,<2
+PySide6-Essentials>=6.8,<7
+uiautomation>=2.0.29
+sounddevice>=0.5
+numpy
+mss
+pillow
+keyring
+winrt-runtime>=3.2,<4
+winrt-Windows.Foundation>=3.2,<4
+winrt-Windows.Foundation.Collections>=3.2,<4
+winrt-Windows.Globalization>=3.2,<4
+winrt-Windows.Graphics.Imaging>=3.2,<4
+winrt-Windows.Media.Ocr>=3.2,<4
+winrt-Windows.Storage.Streams>=3.2,<4
