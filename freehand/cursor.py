@@ -1,4 +1,4 @@
-"""The cursor you watch while Freehand works, and the line that runs around the screen meanwhile.
+"""The cursor you watch while Freehand works.
 
 Windows keeps drawing its own arrow. This one sits around it: bigger, violet, leaning into each move, leaving a stroke
 behind, and showing what is going on. Everything here lets clicks through and is left out of what the brain sees.
@@ -213,63 +213,3 @@ class AiCursor(QWidget):
         p.setPen(QColor(WHITE))
         p.setFont(font)
         p.drawText(box, Qt.AlignmentFlag.AlignCenter, text)
-
-
-class Edge(QWidget):
-    THICK = 7
-
-    def __init__(self, frame: "Frame", side: int):
-        super().__init__(None, FLAGS)
-        glass(self)
-        self.frame, self.side = frame, side
-        g, k = QApplication.primaryScreen().geometry(), self.THICK
-        self.setGeometry(*[(g.x(), g.y(), g.width(), k), (g.right() + 1 - k, g.y(), k, g.height()),
-                           (g.x(), g.bottom() + 1 - k, g.width(), k), (g.x(), g.y(), k, g.height())][side])
-
-    def paintEvent(self, _):
-        p = QPainter(self)
-        w, h = self.width(), self.height()
-        long, wide = max(w, h), self.side % 2 == 0
-        g = QApplication.primaryScreen().geometry()
-        start = [0, g.width(), g.width() + g.height(), 2 * g.width() + g.height()][self.side]
-        around = 2 * (g.width() + g.height())
-        base = QColor(BLUE)
-        base.setAlphaF(self.frame.alpha)
-        p.fillRect(0, 0, w, h, base)
-        head, tail, cells = self.frame.head * around, around * 0.16, 90
-        for i in range(cells):  # the bright part travels clockwise, brightest at its front
-            mid = (i + 0.5) / cells * long
-            behind = (head - start - (mid if self.side < 2 else long - mid)) % around
-            if behind < tail:
-                c = QColor(WHITE)
-                c.setAlphaF(self.frame.alpha * (1 - behind / tail) ** 1.5)
-                a, b = round(i * long / cells), round((i + 1) * long / cells)
-                p.fillRect(*((a, 0, b - a, h) if wide else (0, a, w, b - a)), c)
-
-
-class Frame:
-    """A thin violet line around the main screen, so it is always clear when Freehand has the controls."""
-
-    def __init__(self, motion: bool = True):
-        self.motion, self.alpha, self.head, self.on = motion, 0.0, 0.0, False
-        self.edges = [Edge(self, i) for i in range(4)]
-        self._timer = QTimer(self.edges[0], interval=40, timeout=self._tick)
-
-    def set_on(self, on: bool) -> None:
-        self.on = on
-        if on:
-            for e in self.edges:
-                e.show()
-        self._timer.start()
-
-    def _tick(self) -> None:
-        self.alpha = max(0.0, min(1.0, self.alpha + (0.12 if self.on else -0.16))) if self.motion else float(self.on)
-        self.head = (self.head + 0.0075) % 1 if self.motion else 0.0
-        for e in self.edges:
-            e.update()
-        if not self.on and self.alpha <= 0:
-            self._timer.stop()
-            for e in self.edges:
-                e.hide()
-        elif self.on and not self.motion:
-            self._timer.stop()  # nothing moves, so there is nothing to redraw

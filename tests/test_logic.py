@@ -1241,15 +1241,6 @@ def test_the_cursor_appears_acts_and_leaves(monkeypatch):
         c._last -= 0.05
         c._tick()
     assert not c.isVisible() and not c._timer.isActive()  # costs nothing between tasks
-    f = cursor.Frame()
-    f.set_on(True)
-    for _ in range(12):
-        f._tick()
-    assert f.alpha == 1 and all(e.isVisible() and not e.grab().isNull() for e in f.edges)
-    f.set_on(False)
-    for _ in range(12):
-        f._tick()
-    assert not any(e.isVisible() for e in f.edges) and not f._timer.isActive()
 
 
 # --- pause ---

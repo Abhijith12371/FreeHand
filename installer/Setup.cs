@@ -15,8 +15,8 @@ using Microsoft.Win32;
 
 [assembly: AssemblyTitle("Freehand Setup")]
 [assembly: AssemblyProduct("Freehand")]
-[assembly: AssemblyVersion("1.0.1.0")]
-[assembly: AssemblyFileVersion("1.0.1.0")]
+[assembly: AssemblyVersion("1.0.2.0")]
+[assembly: AssemblyFileVersion("1.0.2.0")]
 
 static class Setup
 {
@@ -146,7 +146,7 @@ static class Setup
         {
             k.SetValue("DisplayName", "Freehand");
             k.SetValue("DisplayIcon", exe);
-            k.SetValue("DisplayVersion", "1.0.1");
+            k.SetValue("DisplayVersion", "1.0.2");
             k.SetValue("Publisher", "Freehand");
             k.SetValue("InstallLocation", Dir);
             k.SetValue("UninstallString", "\"" + Path.Combine(Dir, "uninstall.exe") + "\"");

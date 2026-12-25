@@ -17,7 +17,7 @@ from PySide6.QtWidgets import QApplication, QMessageBox
 from . import desktop, safety, window
 from .agent import Agent
 from .config import DATA, Settings, get_api_key
-from .cursor import AiCursor, Frame
+from .cursor import AiCursor
 from .speech import Heard, Listener, Speaker, model_ready
 from .speech_cloud import KEYS, NAMES
 from .ui import RECORDING, Bar, Overlay, app_icon, hide_from_capture, make_tray
@@ -50,10 +50,9 @@ class Freehand(QObject):
         self.engine, self.window = window.load(self.page)
         self.window.setIcon(app_icon())
         # Labels would be read off the screen as part of it when our windows can't be hidden, as in recording mode.
-        self.cursor, self.frame = AiCursor(self.page.motion, labels=not RECORDING), Frame(self.page.motion)
+        self.cursor = AiCursor(self.page.motion, labels=not RECORDING)
         self._task = False  # a request is being worked on and has not been answered yet
-        for w in (self.cursor, *self.frame.edges):
-            hide_from_capture(w)
+        hide_from_capture(self.cursor)
         window.tint_title_bar(int(self.window.winId()))
         self.last_window = 0
         self.reply_language = "en"
@@ -169,7 +168,6 @@ class Freehand(QObject):
     def on_busy(self, on: bool) -> None:
         self.page.set_busy(on)
         hide_from_capture(self.window, on)  # only while working, so you can still take pictures of it
-        self.frame.set_on(on)
         if on:
             self.overlay.hush()  # an old answer is not part of the screen
             self.cursor.start()

@@ -138,15 +138,15 @@ continuous video feed, so it is slower than Skydive.
 
 Most of the code was written by Claude Code (Anthropic), directed and tried out by the author.
 
-To record a demo, start `Freehand for recording.bat`: normally the bar, the cursor and the violet border are invisible to screen recorders.
+To record a demo, start `Freehand for recording.bat`: normally the bar and the cursor are invisible to screen recorders.
 
     .venv\Scripts\python -m pip install -r requirements-dev.txt
     .venv\Scripts\python -m pytest
 
 `python build_exe.py` makes `dist/Freehand-Setup.exe`. Run it from a fresh environment made with `pip install -r requirements-dev.txt`,
 without NVIDIA's files, or the download grows by 2 GB. `python build_site.py` then puts its size and checksum on the website; add the
-web address of the uploaded installer to link to it there. To publish a version, push a tag: `git tag v1.0.2`, then
-`git push origin v1.0.2`. GitHub builds the installer, tries it and puts it under Releases.
+web address of the uploaded installer to link to it there. To publish a version, push a tag: `git tag v1.0.3`, then
+`git push origin v1.0.3`. GitHub builds the installer, tries it and puts it under Releases.
 
 | File | Job |
 | --- | --- |
@@ -158,4 +158,4 @@ web address of the uploaded installer to link to it there. To publish a version,
 | `freehand/winput.py`, `desktop.py`, `screen.py` | mouse and keyboard, windows and apps, screenshots |
 | `freehand/providers.py` | the services you can choose |
 | `freehand/window.py`, `live.py`, `glow.py`, `qml/` | the main window, its live view and the glowing drawings |
-| `freehand/ui.py`, `cursor.py` | small bar, drawings, the violet cursor and border |
+| `freehand/ui.py`, `cursor.py` | small bar, drawings, the violet cursor |
