@@ -1,9 +1,33 @@
+<div align="center">
+
+<img src="website/img/logo.svg" width="110" alt="Freehand logo">
+
 # Freehand
 
-**[Download Freehand for Windows](https://github.com/Abhijith12371/FreeHand/releases/latest/download/Freehand-Setup.exe)**
+**Tell your computer what to do.**<br>
+Freehand is a free Windows app that listens to you, looks at your screen, then clicks and types for you.
 
-Talk or type to your Windows PC and watch it work: it moves the mouse, types, opens apps and fills in forms. With the
-local model everything stays on your PC: no account, no fees, and no internet once it is set up.
+[![Download for Windows](https://img.shields.io/badge/Download-Windows_10_and_11-5b3ff0?style=for-the-badge)](https://github.com/Abhijith12371/FreeHand/releases/latest/download/Freehand-Setup.exe)
+[![Website](https://img.shields.io/badge/Website-Open-1b1c3a?style=for-the-badge)](https://freehand-vf8f.onrender.com/)
+
+</div>
+
+| Fills in a form, then asks before it submits | "Delete this cube, add a monkey head, and make it smooth" |
+| --- | --- |
+| ![A filled-in practice form. Freehand asks whether to click Submit application, with Allow and Don't allow buttons.](docs/asks-first.jpg) | ![Blender with a smooth monkey head where the cube was, and Freehand's message saying it is done.](docs/blender.jpg) |
+
+Real recordings, using DeepSeek. The form and the details in it are made up.
+
+## What it can do
+
+- **Fill in forms** with details you saved once, and ask before it submits them.
+- **Use real websites.** In our demo it found an internship on a live job board, got past a pop-up and listed what the company wants.
+- **Work in your apps.** In Blender it deleted a cube, added a monkey head and smoothed it, all from one sentence.
+- **Change course.** Say something new while it works, and it follows you.
+- **Stop at once.** Move the mouse and it waits. Press Esc twice and it stops.
+- **Run on the AI you choose:** free online, your own key, or a model on your own PC.
+
+It is still early and does make mistakes, so watch what it does.
 
 **Needs:** Windows 10 or 11. For the local model, also [Ollama](https://ollama.com) 0.40 or newer
 and a graphics card with 6 GB of memory (we tested on an RTX 4050 laptop).
@@ -17,37 +41,8 @@ OpenAI, and shares no code, branding or design with ChatGPT or Skydive.
    file isn't signed: choose **More info**, then **Run anyway**. Settings live in `%LOCALAPPDATA%\Freehand`.
    Or start from this folder with `Freehand.bat`, which needs Python 3.10 to 3.13 (it offers to install it) and 0.6 GB, or 2.6 GB
    with an NVIDIA graphics card. Only this way does speech recognition use the NVIDIA card; the installed one uses the processor.
-2. The first time, Freehand asks which AI should do the thinking. Change it at any time under **Brain**. Keys are kept in
-   Windows Credential Manager. The choices:
-   - **DeepSeek** is quick and low cost. It needs a key with some balance from
-     https://platform.deepseek.com. It sees pictures of your screen and remembers the whole task. Turn off **Let DeepSeek see
-     the screen** for a quicker, cheaper mode that only reads words. Both finished all 24 of our practice tasks on a
-     simulated PC, at about 1.5 and 0.8 seconds a step (one run; we had tuned the instructions on some of those tasks).
-   - **Claude** sees your screen. It needs an API key from https://platform.claude.com
-     (usage is billed). Alternatively sign in with `ant auth login`
-     (CLI: https://platform.claude.com/docs/en/cli-sdks-libraries/cli/quickstart).
-   - **OpenAI, Google Gemini, Groq, Mistral, xAI Grok, Together AI, Fireworks AI, Cerebras** work the same way as DeepSeek,
-     in words only. Save your key and pick a model from the list. We checked that their addresses answer, but have not run
-     tasks with them.
-   - **Another service** takes any address that works like OpenAI's API, including programs on your own PC such as LM Studio.
-   - **OpenRouter** is free and private. It needs a free key from https://openrouter.ai/keys. Pictures of your screen stay
-     on this PC: Windows reads the text on it, and only the text is sent, to free models listed as keeping nothing.
-     OpenRouter allows 50 free requests a day, about one per step, or 1,000 once you have ever bought 10 credits. It
-     cannot see pictures or icons, and small text can be misread.
-   - **Free online** needs no key, account or payment. It uses free models through
-     [Kilo Gateway](https://kilo.ai/docs/gateway) and switches between them when one is busy. If all are busy it waits
-     and carries on by itself, for up to an hour. It is slower and makes more mistakes than the paid brains. The
-     free allowance is shared by your internet connection and can run out for a while; its size is not published. A free
-     OpenRouter key keeps it going when that happens, and a free key from https://z.ai adds one more model.
-   - **Cloudflare** runs the same careful steps as the local model, but on your own free
-     [Cloudflare Worker](https://developers.cloudflare.com/workers-ai/), so your graphics card stays free. Create a worker,
-     paste in `cloudflare/worker.js`, add a Workers AI binding named `AI` and a long random secret named `API_KEY`, then put the
-     worker's address and that secret under **Brain**. The free allowance is 10,000 neurons a day; we estimate about 600 steps.
-     When it runs out, the local model takes over if you have it. With Gemma 4 26B it finished 23 of our 24 practice tasks on a
-     simulated PC (one run, after tuning on some of them). In two of the 23 it did the job but then did not notice it was done.
-   - **Local model** is free and private, through [Ollama](https://ollama.com), and needs no internet. It works from the
-     controls Windows lists and the text Windows reads off the screen, so it cannot see pictures or icons. How well it does
-     depends on the model. Install the one we recommend with `ollama pull qwen3.5:4b` (3.3 GB). See **Results** below.
+2. The first time, Freehand asks which AI should do the thinking. **Free online** needs no key and no account. See
+   [Choose the AI](#choose-the-ai) for the others. You can change it at any time under **Brain**.
 3. Click **Talk** or press **Ctrl+Alt+Space**, and speak. The first time, it offers to download the speech model.
 
 | To | Do |
@@ -59,6 +54,41 @@ OpenAI, and shares no code, branding or design with ChatGPT or Skydive.
 | Stop immediately | Esc twice, the Stop button, or say "stop" / "रुको" / "நிறுத்து" / "para"... |
 | Take over | Move the mouse. Freehand waits, then looks again |
 | Change direction | Say or type something new while it works. It drops what it is doing and follows you |
+
+## Choose the AI
+
+Set this under **Brain**. Keys are kept in Windows Credential Manager. With the local model, and speech set to this PC,
+your screen and voice stay on your PC. With an online AI, words or pictures from your screen go to that company; see [Safety](#safety).
+
+- **DeepSeek** is quick and low cost. It needs a key with some balance from
+  https://platform.deepseek.com. It sees pictures of your screen and remembers the whole task. Turn off **Let DeepSeek see
+  the screen** for a quicker, cheaper mode that only reads words. Both finished all 24 of our practice tasks on a
+  simulated PC, at about 1.5 and 0.8 seconds a step (one run; we had tuned the instructions on some of those tasks).
+- **Claude** sees your screen. It needs an API key from https://platform.claude.com
+  (usage is billed). Alternatively sign in with `ant auth login`
+  (CLI: https://platform.claude.com/docs/en/cli-sdks-libraries/cli/quickstart).
+- **OpenAI, Google Gemini, Groq, Mistral, xAI Grok, Together AI, Fireworks AI, Cerebras** work the same way as DeepSeek,
+  in words only. Save your key and pick a model from the list. We checked that their addresses answer, but have not run
+  tasks with them.
+- **Another service** takes any address that works like OpenAI's API, including programs on your own PC such as LM Studio.
+- **OpenRouter** is free and private. It needs a free key from https://openrouter.ai/keys. Pictures of your screen stay
+  on this PC: Windows reads the text on it, and only the text is sent, to free models listed as keeping nothing.
+  OpenRouter allows 50 free requests a day, about one per step, or 1,000 once you have ever bought 10 credits. It
+  cannot see pictures or icons, and small text can be misread.
+- **Free online** needs no key, account or payment. It uses free models through
+  [Kilo Gateway](https://kilo.ai/docs/gateway) and switches between them when one is busy. If all are busy it waits
+  and carries on by itself, for up to an hour. It is slower and makes more mistakes than the paid brains. The
+  free allowance is shared by your internet connection and can run out for a while; its size is not published. A free
+  OpenRouter key keeps it going when that happens, and a free key from https://z.ai adds one more model.
+- **Cloudflare** runs the same careful steps as the local model, but on your own free
+  [Cloudflare Worker](https://developers.cloudflare.com/workers-ai/), so your graphics card stays free. Create a worker,
+  paste in `cloudflare/worker.js`, add a Workers AI binding named `AI` and a long random secret named `API_KEY`, then put the
+  worker's address and that secret under **Brain**. The free allowance is 10,000 neurons a day; we estimate about 600 steps.
+  When it runs out, the local model takes over if you have it. With Gemma 4 26B it finished 23 of our 24 practice tasks on a
+  simulated PC (one run, after tuning on some of them). In two of the 23 it did the job but then did not notice it was done.
+- **Local model** is free and private, through [Ollama](https://ollama.com), and needs no internet. It works from the
+  controls Windows lists and the text Windows reads off the screen, so it cannot see pictures or icons. How well it does
+  depends on the model. Install the one we recommend with `ollama pull qwen3.5:4b` (3.3 GB). See **Results** below.
 
 ## Jobs, forms and files
 
