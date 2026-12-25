@@ -20,7 +20,7 @@ from . import winput
 from .brain_claude import BrainError
 from .brain_cloudflare import post as ask_worker
 from .brain_cloudflare import valid_address
-from .brain_local import local_models
+from .brain_local import local_models, start_ollama
 from .config import (ASSEMBLYAI_USER, CLAUDE_MODELS, CLOUDFLARE_USER, DATA, DEEPGRAM_USER, PACKED, ROOT, WHISPER_MODELS, Settings,
                      get_api_key, set_api_key)
 from .desktop import foreground
@@ -228,6 +228,11 @@ class Bridge(QObject):
     def current(self) -> dict:
         return self._describe(BY_ID.get(self.s.brain, PROVIDERS[0]))
 
+    @Slot(result=bool)
+    def needsChoice(self) -> bool:
+        """A new user: still on the AI Freehand starts with, and it has no key."""
+        return self.s.brain == Settings().brain and bool(self.current["missing"])
+
     @Slot(str, str)
     def saveKey(self, id: str, key: str) -> None:
         key = key.strip()
@@ -295,6 +300,7 @@ class Bridge(QObject):
                 ask_worker(self.s.cloudflare_url, get_api_key(CLOUDFLARE_USER) or "", {"prompt": "Say ready"})
                 return True, "Connected to your worker."
             if p.kind == "local":
+                start_ollama()
                 names = local_models()
                 ok = self.s.local_model in names
                 return ok, "The model is ready." if ok else ("Ollama is running, but not this model." if names else "Ollama is not running.")

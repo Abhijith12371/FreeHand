@@ -15,8 +15,8 @@ using Microsoft.Win32;
 
 [assembly: AssemblyTitle("Freehand Setup")]
 [assembly: AssemblyProduct("Freehand")]
-[assembly: AssemblyVersion("1.0.0.0")]
-[assembly: AssemblyFileVersion("1.0.0.0")]
+[assembly: AssemblyVersion("1.0.1.0")]
+[assembly: AssemblyFileVersion("1.0.1.0")]
 
 static class Setup
 {
@@ -146,7 +146,7 @@ static class Setup
         {
             k.SetValue("DisplayName", "Freehand");
             k.SetValue("DisplayIcon", exe);
-            k.SetValue("DisplayVersion", "1.0.0");
+            k.SetValue("DisplayVersion", "1.0.1");
             k.SetValue("Publisher", "Freehand");
             k.SetValue("InstallLocation", Dir);
             k.SetValue("UninstallString", "\"" + Path.Combine(Dir, "uninstall.exe") + "\"");
@@ -256,7 +256,7 @@ class Window : Form
                 if (wrong == null) try { Setup.Finish(true, icon, false); } catch (Exception e) { wrong = e; }
                 if (wrong != null) { title.Text = "Not installed"; text.Text = wrong.Message; go.Text = "Try again"; desktop.Visible = true; return; }
                 done = true; title.Text = "Freehand is ready"; go.Text = "Open Freehand";
-                text.Text = "You’ll find it in the Start menu. In Freehand, open Brain to choose an AI. Free online needs no account.";
+                text.Text = "You’ll find it in the Start menu. When it opens, choose the AI you want. Free online needs no account.";
             }));
         }) { IsBackground = true }.Start();
     }

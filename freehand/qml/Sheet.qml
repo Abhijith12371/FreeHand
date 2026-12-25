@@ -8,6 +8,7 @@ Rectangle {
     property string title
     readonly property real needed: col.implicitHeight + 78
     default property alias body: col.data
+    property alias gap: col.spacing
     Theme { id: c }
     color: "transparent"
     ScrollView {

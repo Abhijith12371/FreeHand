@@ -6,7 +6,7 @@ import Freehand
 ApplicationWindow {
     id: win
     required property var app
-    property string page: "home"
+    property string page: app.needsChoice() ? "welcome" : "home"
     property real t: 0                // the clock that moves the light
     readonly property bool alive: app.motion && visible && visibility !== Window.Minimized && (active || app.busy)
     readonly property var pages: [["home", "Home"], ["brain", "Brain"], ["you", "About you"], ["voice", "Voice"], ["controls", "Controls"]]
@@ -17,7 +17,7 @@ ApplicationWindow {
     visible: false
 
     function go(name) { page = name }
-    function focusEntry() { page = "home"; home.focusEntry() }
+    function focusEntry() { if (page === "welcome") return; page = "home"; home.focusEntry() }
 
     // 30 pictures a second is plenty for something this slow, and nothing moves when you are in another app.
     Timer { interval: 33; repeat: true; running: win.alive; onTriggered: win.t += 0.033 }
@@ -31,6 +31,7 @@ ApplicationWindow {
         Text { id: word; anchors.left: mark.right; anchors.leftMargin: 12; anchors.verticalCenter: parent.verticalCenter; text: "freehand"; color: c.ink; font.family: "Segoe UI Variable Display Light"; font.pixelSize: 22; font.letterSpacing: 2 }
         Row {
             anchors.left: word.right; anchors.leftMargin: 36; anchors.verticalCenter: parent.verticalCenter; spacing: 2
+            visible: win.page !== "welcome"
             Repeater {
                 model: win.pages
                 AbstractButton {
@@ -47,6 +48,7 @@ ApplicationWindow {
             }
         }
         Glass {   // who is in charge right now
+            visible: win.page !== "welcome" || win.app.busy
             anchors.right: parent.right; anchors.rightMargin: 24; anchors.verticalCenter: parent.verticalCenter
             height: 48; width: who.implicitWidth + 30; radius: 17
             Row {
@@ -82,6 +84,7 @@ ApplicationWindow {
         }
         component Board: Glass { deep: true; clip: false; width: Math.min(parent.width - 64, 980); height: parent.height - 32; anchors.horizontalCenter: parent.horizontalCenter }
         Turn { name: "home"; Home { id: home; anchors.fill: parent; app: win.app; win: win } }
+        Turn { name: "welcome"; Board { width: 720; height: Math.min(parent.height - 32, welcome.needed); Welcome { id: welcome; anchors.fill: parent; app: win.app; onFinished: win.go("home"); onOthers: win.go("brain") } } }
         Turn { name: "brain"; Board { Brain { anchors.fill: parent; app: win.app; open: win.page === "brain" } } }
         Turn { name: "you"; Board { width: 720; height: Math.min(parent.height - 32, you.needed); You { id: you; anchors.fill: parent; app: win.app } } }
         Turn { name: "voice"; Board { width: 720; height: Math.min(parent.height - 32, voice.needed); Voice { id: voice; anchors.fill: parent; app: win.app } } }

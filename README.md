@@ -17,9 +17,9 @@ OpenAI, and shares no code, branding or design with ChatGPT or Skydive.
    file isn't signed: choose **More info**, then **Run anyway**. Settings live in `%LOCALAPPDATA%\Freehand`.
    Or start from this folder with `Freehand.bat`, which needs Python 3.10 to 3.13 (it offers to install it) and 0.6 GB, or 2.6 GB
    with an NVIDIA graphics card. Only this way does speech recognition use the NVIDIA card; the installed one uses the processor.
-2. Open **Brain**, pick who does the thinking, paste your key and press **Test it**. Keys are kept in Windows Credential
-   Manager. You can switch at any time:
-   - **DeepSeek** is the one Freehand starts with: quick and low cost. It needs a key with some balance from
+2. The first time, Freehand asks which AI should do the thinking. Change it at any time under **Brain**. Keys are kept in
+   Windows Credential Manager. The choices:
+   - **DeepSeek** is quick and low cost. It needs a key with some balance from
      https://platform.deepseek.com. It sees pictures of your screen and remembers the whole task. Turn off **Let DeepSeek see
      the screen** for a quicker, cheaper mode that only reads words. Both finished all 24 of our practice tasks on a
      simulated PC, at about 1.5 and 0.8 seconds a step (one run; we had tuned the instructions on some of those tasks).
@@ -145,8 +145,8 @@ To record a demo, start `Freehand for recording.bat`: normally the bar, the curs
 
 `python build_exe.py` makes `dist/Freehand-Setup.exe`. Run it from a fresh environment made with `pip install -r requirements-dev.txt`,
 without NVIDIA's files, or the download grows by 2 GB. `python build_site.py` then puts its size and checksum on the website; add the
-web address of the uploaded installer to link to it there. To publish a version, push a tag: `git tag v1.0.1`, then
-`git push origin v1.0.1`. GitHub builds the installer, tries it and puts it under Releases.
+web address of the uploaded installer to link to it there. To publish a version, push a tag: `git tag v1.0.2`, then
+`git push origin v1.0.2`. GitHub builds the installer, tries it and puts it under Releases.
 
 | File | Job |
 | --- | --- |

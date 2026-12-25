@@ -601,6 +601,51 @@ def test_settings_from_the_window(page):
     assert "k1" not in json.dumps([page.b.current, page.b.settings, page.b.providers])  # keys are never shown again
 
 
+def test_a_new_user_is_asked_to_choose_an_ai(page, monkeypatch):
+    from PySide6.QtCore import QMetaObject
+    monkeypatch.setattr(page.b, "test", lambda id: None)
+    engine, win = page.window.load(page.b)
+
+    def item(name):
+        def walk(one):
+            return one if one.objectName() == name else next(filter(None, map(walk, one.childItems())), None)
+        return walk(win.contentItem())
+
+    def press(name):
+        QMetaObject.invokeMethod(item(name), "click")
+        page.app.processEvents()
+
+    win.focusEntry()  # opening the window again must not skip the question
+    assert win.property("page") == "welcome" and not item("start").property("enabled") and page.b.s.brain == "deepseek"
+    press("choose-deepseek")
+    press("start")
+    assert "Paste" in item("note").property("text") and page.keys == {}
+    item("key").setProperty("text", "bad")
+    press("start")
+    page.b.tested.emit("deepseek", False, "The key was not accepted.")
+    assert win.property("page") == "welcome" and "not accepted" in item("note").property("text")
+    press("choose-local")
+    press("start")
+    page.b.tested.emit("local", False, "Ollama is not running.")
+    assert f"ollama pull {page.b.s.local_model}" in item("note").property("text")
+    press("choose-free")
+    press("start")
+    assert win.property("page") == "home" and page.b.s.brain == "free" and not page.b.needsChoice()
+    win.close()
+    del engine
+
+
+def test_only_new_users_are_asked(page):
+    assert page.b.needsChoice()
+    page.keys["deepseek-api-key"] = "k"
+    page.b._keys.clear()
+    assert not page.b.needsChoice()
+    page.keys.clear()
+    page.b._keys.clear()
+    page.b.s.brain = "claude"  # chosen, even if its key is gone
+    assert not page.b.needsChoice()
+
+
 def test_a_key_for_another_service_stays_with_its_address(page):
     page.b.put("custom_url", "https://one.example/v1")
     page.b.saveKey("custom", "secret")
